@@ -1,0 +1,113 @@
+{
+  "name": "my_remote_app_a",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app-a",
+  "sourceRoot": "my_remote_app_a/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/my_remote_app_a",
+        "index": "my_remote_app_a/src/index.html",
+        "main": "my_remote_app_a/src/main.ts",
+        "tsConfig": "my_remote_app_a/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "my_remote_app_a/public"
+          }
+        ],
+        "styles": ["my_remote_app_a/src/styles.scss"],
+        "customWebpackConfig": {
+          "path": "my_remote_app_a/webpack.config.ts"
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "my_remote_app_a/webpack.prod.config.ts"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@nx/angular:dev-server",
+      "options": {
+        "port": 4201,
+        "publicHost": "http://localhost:4201"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "my_remote_app_a:build:production"
+        },
+        "development": {
+          "buildTarget": "my_remote_app_a:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "dependsOn": ["my-shell-app:serve"]
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "my_remote_app_a:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "my_remote_app_a/jest.config.cts",
+        "tsConfig": "my_remote_app_a/tsconfig.spec.json"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "buildTarget": "my_remote_app_a:build",
+        "port": 4201,
+        "watch": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "my_remote_app_a:build:development"
+        },
+        "production": {
+          "buildTarget": "my_remote_app_a:build:production"
+        }
+      }
+    }
+  }
+}
