@@ -14,7 +14,11 @@ const config: ModuleFederationConfig = {
    * declare module 'my-external-remote';
    *
    */
-  remotes: ['my_remote_app_a', 'my_remote_app_b'],
+  remotes: [
+    // 'my_remote_app_a', // "local" remote declaration
+    // ['my_remote_app_a', 'xxxx_remote_url' ], // "external" remote TODO: ??? no need - these are declared in the manifest and loaded dynamically
+    'my_remote_app_b', // local remote
+  ],
 };
 
 /**

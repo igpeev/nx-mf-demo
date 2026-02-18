@@ -19,7 +19,8 @@
           {
             "glob": "**/*",
             "input": "my-shell-app/public"
-          }
+          },
+          "my-shell-app/src/assets"
         ],
         "styles": ["my-shell-app/src/styles.scss"],
         "customWebpackConfig": {
